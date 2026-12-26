@@ -1,0 +1,33 @@
+{% extends "scraper/base.html" %}
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">PYTHON + DJANGO PROJECT</p>
+  <h1>Web Scraper</h1>
+  <p>Collect book details from Books to Scrape and save them in a CSV file.</p>
+</section>
+<section class="panel">
+  <h2>Start scraping</h2>
+  <p class="muted">Choose how many pages you want to read. The project checks robots.txt and waits between page requests.</p>
+  <form method="post">
+    {% csrf_token %}
+    <label for="pages">Number of pages (1 to 10)</label>
+    <input id="pages" name="pages" type="number" min="1" max="10" value="2" required>
+    <button type="submit">Start Scraping</button>
+  </form>
+  {% if messages %}
+    {% for message in messages %}<div class="message">{{ message }}</div>{% endfor %}
+  {% endif %}
+</section>
+{% if rows %}
+<section class="panel">
+  <div class="table-heading"><div><h2>Scraped results</h2><p class="muted">{{ count }} books found</p></div><a class="download" href="{% url 'download_csv' %}">Download CSV</a></div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Title</th><th>Price</th><th>Rating</th><th>Availability</th><th>Book URL</th></tr></thead>
+    <tbody>{% for item in rows %}<tr>
+      <td>{{ item.title }}</td><td>{{ item.price }}</td><td>{{ item.rating }}</td><td>{{ item.availability }}</td>
+      <td>{% if item.url != "Not available" %}<a href="{{ item.url }}" target="_blank" rel="noopener">Open book</a>{% else %}Not available{% endif %}</td>
+    </tr>{% endfor %}</tbody>
+  </table></div>
+</section>
+{% endif %}
+{% endblock %}

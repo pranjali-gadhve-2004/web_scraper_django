@@ -1,0 +1,15 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Web Scraper</title>
+  <link rel="stylesheet" href="{% static 'scraper/style.css' %}">
+</head>
+<body>
+  <header class="topbar"><a href="/">Web Scraper</a><span>Learning Project</span></header>
+  <main>{% block content %}{% endblock %}</main>
+  <footer>Built with Python, Django, Requests and BeautifulSoup</footer>
+</body>
+</html>
